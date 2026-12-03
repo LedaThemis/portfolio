@@ -81,7 +81,12 @@ test("a quoted article page carries the quote, in its own script (axe-core)", as
 
 // This is here because dir was set on the blockquote alone, where a test
 // checked it, and missed 39 other Arabic elements that no test touched.
+// The first version of this list named only the two pages whose templates had
+// just been edited, and missed 15 Arabic spans on /press, / and /events.
 for (const url of [
+  "/press",
+  "/",
+  "/events",
   "/press/adil-al-qaba-interview-al-mosuliya-tv-scientists-and-inventors",
   // a photograph whose title does not already carry the name, so the
   // Arabic "Pictured" line renders
