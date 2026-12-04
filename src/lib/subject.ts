@@ -13,3 +13,8 @@ export function altFor(p: {
   if (p.subject_in_frame === false) return p.title;
   return `${p.title} — ${SUBJECT} pictured`;
 }
+
+// W3C i18n guidance: set dir wherever you set lang for a right-to-left
+// language. It matters most on strings that mix Arabic runs with dashes,
+// because a neutral dash takes the container's direction and reorders them.
+export const dirFor = (lang: string) => (lang === "ar" ? "rtl" : undefined);

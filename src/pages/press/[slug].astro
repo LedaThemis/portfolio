@@ -1,7 +1,8 @@
 ---
 import LayoutMinimal from "../../layouts/LayoutMinimal.astro";
 import { SUBJECT } from "../../lib/photos";
-import { getFeatures, videoObject, dirFor, type Feature } from "../../lib/press";
+import { getFeatures, videoObject, type Feature } from "../../lib/press";
+import { dirFor } from "../../lib/subject";
 
 export async function getStaticPaths() {
   const features = await getFeatures();

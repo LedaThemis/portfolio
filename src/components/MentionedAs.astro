@@ -1,0 +1,17 @@
+---
+// The same markup sat inline on /press, / and /events. All three omitted dir,
+// which is what three copies of one line tends to produce.
+import { dirFor } from "../lib/subject";
+
+interface Props {
+  mention?: { lang: string; text: string };
+}
+
+const { mention } = Astro.props;
+---
+
+{mention && (
+  <span class="italic">
+    (Mentioned as: <span lang={mention.lang} dir={dirFor(mention.lang)}>{mention.text}</span>)
+  </span>
+)}
