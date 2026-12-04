@@ -45,7 +45,12 @@ export async function getFeatures() {
         thumbUrl: id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : undefined,
         watchUrl: data.reference,
         platform: platformOf(data.reference),
-        uploadDate: data.published_at.toISOString().split("T")[0],
+        // Google wants a full ISO 8601 date-time here and recommends an
+        // offset; a bare date is reported as both "invalid datetime value"
+        // and "missing a timezone". The data holds only a date, so this says
+        // midnight UTC, which is a finer claim than the data supports and the
+        // only one the format allows.
+        uploadDate: `${data.published_at.toISOString().slice(0, 19)}Z`,
       }];
     })
     .sort((a, b) => b.published_at.getTime() - a.published_at.getTime());
