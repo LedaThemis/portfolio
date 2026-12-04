@@ -73,7 +73,9 @@ const jsonLd = [
   title={feature.headline}
   description={feature.summary}
   {...card}
-  ogType={feature.kind === "video" ? "video.other" : "article"}
+  {/* og:type describes this page, not what it links to. A page with no
+      player is not a video page, whatever the recording is. */}
+  ogType={feature.embedUrl ? "video.other" : "article"}
   jsonLd={jsonLd}
 >
   <main>

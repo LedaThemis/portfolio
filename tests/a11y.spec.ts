@@ -98,6 +98,30 @@ for (const url of [
   });
 }
 
+// Google's video report flagged 4 pages for "Video isn't on a watch page":
+// og:type said video.other while the page carried no player at all.
+for (const [url, player] of [
+  ["/press/adil-al-qaba-interview-al-mosuliya-tv-scientists-and-inventors", true],
+  ["/press/adil-al-qaba-thi-qar-iraqi-german-project-week", false],
+  ["/press/adil-al-qaba-quoted-by-rudaw-huawei-honouring", false],
+] as const) {
+  test(`og:type on ${url} matches what the page holds`, async ({ page }) => {
+    const res = await page.goto(url);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('iframe[src*="youtube-nocookie"]')).toHaveCount(
+      player ? 1 : 0,
+    );
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
+      "content",
+      player ? "video.other" : "article",
+    );
+    const ld = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(ld.join("").includes("VideoObject")).toBe(player);
+  });
+}
+
 test("photo detail page is accessible (axe-core)", async ({ page }) => {
   const res = await page.goto(
     "/photo-archive/adil-al-qaba-presenting-museum-project-technical-university-brandenburg",
